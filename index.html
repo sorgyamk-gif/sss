@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Альфа и Омега | Пластиковые окна и двери</title>
+    <!-- Подключение шрифтов и базовых стилей -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1e2a3a;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Анимации при скролле (появление) */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.7s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            background: #2c7a4d;
+            color: white;
+            font-weight: 600;
+            padding: 12px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 8px rgba(44, 122, 77, 0.2);
+        }
+
+        .btn:hover {
+            background: #1f5e3a;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(44, 122, 77, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #2c7a4d;
+            color: #2c7a4d;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: #2c7a4d;
+            color: white;
+        }
+
+        /* Шапка */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            padding: 16px 0;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #1f5e3a, #3b9b62);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo i {
+            color: #2c7a4d;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            color: #2c7a4d;
+            margin-right: 6px;
+        }
+
+        .nav-links a {
+            margin-left: 28px;
+            text-decoration: none;
+            color: #2d3e50;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #2c7a4d;
+        }
+
+        /* Hero секция */
+        .hero {
+            padding: 80px 0 100px;
+            background: linear-gradient(135deg, #f8fbf9 0%, #eef3ef 100%);
+            border-bottom-left-radius: 48px;
+            border-bottom-right-radius: 48px;
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #1a2e3f;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #4a627a;
+            margin-bottom: 32px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat {
+            font-weight: 600;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2c7a4d;
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 32px;
+            box-shadow: 0 30px 40px -20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Преимущества */
+        .benefits {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 35px;
+        }
+
+        .benefit-card {
+            background: #ffffff;
+            padding: 32px 24px;
+            border-radius: 32px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            border: 1px solid #eef2f0;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            color: #2c7a4d;
+            margin-bottom: 20px;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        /* Каталог */
+        .products {
+            background: #fafdfb;
+            padding: 80px 0;
+        }
+
+        .products-slider {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            width: 300px;
+            transition: 0.3s;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .product-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-img {
+            height: 220px;
+            background: #eef2ef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: #2c7a4d;
+        }
+
+        .product-info {
+            padding: 24px;
+        }
+
+        .product-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .price {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2c7a4d;
+            margin: 12px 0;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #8ba0b0;
+            font-size: 0.9rem;
+            margin-left: 8px;
+        }
+
+        /* Форма заявки + Контакты */
+        .contact {
+            padding: 80px 0;
+        }
+
+        .contact-grid {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+            background: #ffffff;
+            border-radius: 48px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .contact-info {
+            flex: 1;
+            background: #1f2e3a;
+            padding: 48px 40px;
+            color: white;
+            border-radius: 48px 0 0 48px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .contact-detail i {
+            font-size: 1.6rem;
+            width: 40px;
+        }
+
+        .contact-form {
+            flex: 1;
+            padding: 48px 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 28px;
+            border: 1px solid #dce5e0;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2c7a4d;
+            box-shadow: 0 0 0 3px rgba(44, 122, 77, 0.1);
+        }
+
+        button[type="submit"] {
+            width: 100%;
+        }
+
+        /* Карта/отзывы коротко */
+        .reviews {
+            background: #f8faf9;
+            padding: 60px 0;
+        }
+
+        .review-cards {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .review-item {
+            background: white;
+            padding: 28px;
+            border-radius: 28px;
+            width: 300px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .stars {
+            color: #f5b042;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            background: #0f1a1f;
+            color: #adc0ce;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 2.2rem; }
+            .nav-links a { margin-left: 16px; font-size: 0.9rem; }
+            .contact-info { border-radius: 48px 48px 0 0; }
+            .contact-grid { flex-direction: column; }
+        }
+
+        /* Адаптивность меню */
+        @media (max-width: 600px) {
+            .header-flex { flex-direction: column; }
+            .nav-links a { margin: 0 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+            <i class="fas fa-window-maximize"></i> Альфа и Омега
+        </div>
+        <div class="nav-links">
+            <a href="#home">Главная</a>
+            <a href="#products">Окна</a>
+            <a href="#benefits">Преимущества</a>
+            <a href="#contact">Контакты</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero секция с анимацией -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text fade-up">
+                <h1>Надёжные пластиковые окна <br> и двери для вашего дома</h1>
+                <p>Идеальный микроклимат, шумоизоляция и эстетика. Производство из немецких профилей с установкой под ключ.</p>
+                <a href="#contact" class="btn">Получить расчет <i class="fas fa-arrow-right"></i></a>
+                <div class="hero-stats">
+                    <div class="stat"><span class="stat-number">5+</span><br> лет опыта</div>
+                    <div class="stat"><span class="stat-number">150+</span><br> довольных клиентов</div>
+                    <div class="stat"><span class="stat-number">2 года</span><br> гарантии</div>
+                </div>
+            </div>
+            <div class="hero-image fade-up">
+                <!-- Векторная визуализация - красивое изображение окна (современное) -->
+                <img src="https://placehold.co/600x500/eef2ef/2c7a4d?text=Современные+окна+ПВХ" alt="Современные пластиковые окна" style="background: #eef2ef; object-fit: cover;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section id="benefits" class="benefits">
+        <div class="container">
+            <h2 class="section-title fade-up">Почему выбирают нас!</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card fade-up">
+                    <div class="benefit-icon"><i class="fas fa-temperature-high"></i></div>
+                    <h3>Тепло и тишина</h3>
+                    <p>5-камерные профили и двухкамерные стеклопакеты снижают шум до 40 дБ и сохраняют тепло зимой.</p>
+                </div>
+                <div class="benefit-card fade-up">
+                    <div class="benefit-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Надёжная защита</h3>
+                    <p>Противовзломные системы, армирование сталью и уплотнители премиум-класса.</p>
+                </div>
+                <div class="benefit-card fade-up">
+                    <div class="benefit-icon"><i class="fas fa-hand-sparkles"></i></div>
+                    <h3>Монтаж по ГОСТ</h3>
+                    <p>Профессиональная установка, гарантия на работы — до 2 лет.</p>
+                </div>
+                <div class="benefit-card fade-up">
+                    <div class="benefit-icon"><i class="fas fa-palette"></i></div>
+                    <h3>Любой дизайн</h3>
+                    <p>Ламинация под дерево, любые цвета, панорамное остекление и раздвижные системы.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Каталог продукции (окна, двери) -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title fade-up">Популярные модели</h2>
+            <div class="products-slider">
+                <div class="product-card fade-up">
+                    <div class="product-img"><i class="fas fa-window-maximize"></i></div>
+                    <div class="product-info">
+                        <h3>Окно SCHMITZ Lux</h3>
+                        <p>5-камерный профиль, энергосбережение</p>
+                        <div class="price">от 9 990 ₽ <span class="old-price">14 500 ₽</span></div>
+                        <a href="#contact" class="btn-outline btn" style="padding: 8px 20px;">Заказать</a>
+                    </div>
+                </div>
+                <div class="product-card fade-up">
+                    <div class="product-img"><i class="fas fa-door-open"></i></div>
+                    <div class="product-info">
+                        <h3>Балконная дверь</h3>
+                        <p>Теплая, с мультизамком, порог с терморазрывом</p>
+                        <div class="price">от 12 490 ₽</div>
+                        <a href="#contact" class="btn-outline btn" style="padding: 8px 20px;">Заказать</a>
+                    </div>
+                </div>
+                <div class="product-card fade-up">
+                    <div class="product-img"><i class="fas fa-archway"></i></div>
+                    <div class="product-info">
+                        <h3>Входная дверь ПВХ</h3>
+                        <p>Утеплённая, стальные рёбра, класс взломостойкости</p>
+                        <div class="price">от 23 900 ₽</div>
+                        <a href="#contact" class="btn-outline btn" style="padding: 8px 20px;">Заказать</a>
+                    </div>
+                </div>
+                <div class="product-card fade-up">
+                    <div class="product-img"><i class="fas fa-draw-polygon"></i></div>
+                    <div class="product-info">
+                        <h3>Панорамное окно</h3>
+                        <p>От пола до потолка, шумоизоляция 48 дБ</p>
+                        <div class="price">от 31 900 ₽</div>
+                        <a href="#contact" class="btn-outline btn" style="padding: 8px 20px;">Узнать цену</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы клиентов для доверия + анимация -->
+    <section class="reviews">
+        <div class="container">
+            <h2 class="section-title fade-up">Нас рекомендуют</h2>
+            <div class="review-cards">
+                <div class="review-item fade-up">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>«Заказали 5 окон и балконный блок. Монтаж за день, чисто, аккуратно. В квартире стало значительно тише и теплее. Ценник удивил. Спасибо!»</p>
+                    <strong>— Екатерина В.</strong>
+                </div>
+                <div class="review-item fade-up">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>«Приятный мастер Приехал, замерил, все рассказал. Ценник нас устроил. Все установили быстро и качественно. Весь мусор за собой убрали. Огромная вам благодарность!»</p>
+                    <strong>— Олег и Марина</strong>
+                </div>
+                <div class="review-item fade-up">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                    <p>«Все быстро, чисто, аккуратно. Рекомендую "Альфа и Омега". Ребята работают очень качественно!»</p>
+                    <strong>— Андрей К.</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты + форма заявки -->
+    <section id="contact" class="contact">
+        <div class="container contact-grid">
+            <div class="contact-info fade-up">
+                <h3>Свяжитесь с нами</h3>
+                <p>Оставьте заявку, и мы бесплатно приедем на замер, рассчитаем стоимость и подберём идеальное решение.</p>
+                <div class="contact-detail">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>+7-913-983-04-04</span>
+                </div>
+                <div class="contact-detail">
+                    <i class="fas fa-envelope"></i>
+                    <span>burcev868@gmail.com</span>
+                </div>
+                <div class="contact-detail">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>НСО, г.Куйбышев, ул.Коммунальная д.28</span>
+                </div>
+                <div class="contact-detail">
+                    <i class="fas fa-clock"></i>
+                    <span>Ежедневно: 10:00 – 19:00</span>
+                </div>
+            </div>
+            <div class="contact-form fade-up">
+                <h3 style="margin-bottom: 20px;">Получить бесплатный расчёт (обязательно включите VPN чтобы заявка дошла до нас! Спасибо)</h3>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" placeholder="Номер телефона" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea rows="3" placeholder="Комментарий: количество окон, дверей или пожелания"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Отправить заявку <i class="fas fa-paper-plane"></i></button>
+                    <p style="font-size: 0.8rem; margin-top: 16px;">* Менеджер свяжется с вами в течение 20 минут</p>
+                </form>
+                <div id="formMessage" style="margin-top: 16px; font-weight: 500;"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Альфа и Омега — производство и установка окон ПВХ, дверей. Все права защищены.</p>
+        <p style="margin-top: 10px;">*Изображения носят иллюстративный характер. Точную стоимость уточняйте у менеджеров.</p>
+    </div>
+</footer>
+
+<script>
+    // Плавное появление элементов при скролле (Intersection Observer)
+    const fadeElements = document.querySelectorAll('.fade-up');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target); // чтобы не наблюдалось повторно
+            }
+        });
+    }, { threshold: 0.15, rootMargin: "0px 0px -10px 0px" });
+    
+    fadeElements.forEach(el => observer.observe(el));
+    
+    // Дополнительно активировать, если элементы уже видны при загрузке
+    window.addEventListener('load', () => {
+        fadeElements.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 100) {
+                el.classList.add('visible');
+                observer.unobserve(el);
+            }
+        });
+    });
+    
+    // Обработка формы: имитация отправки + уведомление (без реальной отправки, но с валидацией)
+    const form = document.getElementById('orderForm');
+    const messageDiv = document.getElementById('formMessage');
+    
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('name');
+        const phoneInput = document.getElementById('phone');
+        
+        let isValid = true;
+        if (nameInput.value.trim() === '') {
+            showMessage('Пожалуйста, введите ваше имя', 'error');
+            isValid = false;
+            nameInput.style.borderColor = '#e06c6c';
+        } else {
+            nameInput.style.borderColor = '#dce5e0';
+        }
+        
+        if (phoneInput.value.trim() === '') {
+            showMessage('Укажите номер телефона для связи', 'error');
+            phoneInput.style.borderColor = '#e06c6c';
+            isValid = false;
+        } else {
+            phoneInput.style.borderColor = '#dce5e0';
+        }
+        
+        if (isValid) {
+            // Имитация отправки - визуальный эффект
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Отправка...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                showMessage('✅ Заявка успешно отправлена! Мы перезвоним вам в ближайшее время.', 'success');
+                form.reset();
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                // Дополнительно скрыть сообщение через 5 секунд
+                setTimeout(() => {
+                    if(messageDiv.innerHTML.includes('успешно')) messageDiv.innerHTML = '';
+                }, 5000);
+            }, 1000);
+        }
+    });
+    
+    function showMessage(msg, type) {
+        messageDiv.innerHTML = msg;
+        messageDiv.style.color = type === 'error' ? '#d14545' : '#2c7a4d';
+        messageDiv.style.backgroundColor = type === 'error' ? '#ffeaea' : '#e6f4ea';
+        messageDiv.style.padding = '12px';
+        messageDiv.style.borderRadius = '28px';
+        messageDiv.style.fontSize = '0.9rem';
+        setTimeout(() => {
+            if(messageDiv.innerHTML === msg) {
+                // оставляем на некоторое время, но не убираем ошибку сразу, а только если не важно
+                if(type !== 'error') setTimeout(() => messageDiv.innerHTML = '', 4000);
+                else setTimeout(() => messageDiv.innerHTML = '', 4000);
+            }
+        }, 3500);
+    }
+    
+    // Плавная навигация по якорям
+    document.querySelectorAll('.nav-links a, .btn[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId && targetId !== '#') {
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+</script>
+<script>
+// --- НАСТРОЙКИ TELEGRAM (ЗАМЕНИТЕ НА СВОИ) ---
+const BOT_TOKEN = '8693924178:AAEK_un5XpMAJGXLRI50SeUzNQ6OJMMi7ck';     // Вставьте сюда ваш токен
+const CHAT_ID = '1123977427';   // Вставьте сюда ваш Chat ID
+// -------------------------------------------------
+
+// Функция отправки в Telegram
+async function sendToTelegram(name, phone, comment) {
+    const message = `🪟 НОВАЯ ЗАЯВКА НА ОКНА!
+    
+👤 Имя: ${name}
+📞 Телефон: ${phone}
+💬 Комментарий: ${comment || 'не указан'}
+
+⏰ Время: ${new Date().toLocaleString()}`;
+
+    const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+    
+    try {
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: CHAT_ID,
+                text: message,
+                parse_mode: 'HTML'
+            })
+        });
+        return response.ok;
+    } catch (error) {
+        console.error('Ошибка отправки:', error);
+        return false;
+    }
+}
+
+// Перехватываем отправку формы и добавляем уведомление в Telegram
+const orderForm = document.getElementById('orderForm');
+if (orderForm) {
+    const originalSubmit = orderForm.onsubmit;
+    
+    orderForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('name')?.value || '';
+        const phone = document.getElementById('phone')?.value || '';
+        const comment = document.querySelector('textarea')?.value || '';
+        
+        if (!name || !phone) {
+            alert('Пожалуйста, заполните имя и телефон');
+            return;
+        }
+        
+        // Отправляем в Telegram
+        const sent = await sendToTelegram(name, phone, comment);
+        
+        if (sent) {
+            // Показываем сообщение об успехе
+            const messageDiv = document.getElementById('formMessage');
+            if (messageDiv) {
+                messageDiv.innerHTML = '✅ Заявка отправлена! Мы свяжемся с вами в ближайшее время.';
+                messageDiv.style.color = '#2c7a4d';
+                messageDiv.style.backgroundColor = '#e6f4ea';
+                messageDiv.style.padding = '12px';
+                messageDiv.style.borderRadius = '28px';
+            }
+            orderForm.reset();
+        } else {
+            alert('Ошибка при отправке. Попробуйте позвонить по телефону.');
+        }
+    });
+}
+</script>
+</body>
+</html>
